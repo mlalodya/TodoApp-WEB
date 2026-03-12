@@ -1,0 +1,99 @@
+<mat-toolbar color="primary" class="toolbar">
+  <span class="logo">Todo Manager</span>
+  <span class="spacer"></span>
+  <div class="stats">{{ todos.length }} Tasks</div>
+</mat-toolbar>
+
+<div class="page">
+  <div class="progress-section">
+    <div class="progress-header">
+      <span>Today's Productivity</span>
+      <span>{{ completedTodayTaskIds.size }} / {{ totalTodayTasks }}</span>
+    </div>
+    <mat-progress-bar
+      mode="determinate"
+      [value]="progressValue"
+    ></mat-progress-bar>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <mat-icon>today</mat-icon>
+        Today's Tasks ({{ todaysTasks.length }})
+      </h2>
+      <button
+        mat-raised-button
+        color="primary"
+        class="add-task-btn"
+        (click)="openAddDialog()"
+      >
+        <mat-icon>add</mat-icon>
+        Add Task
+      </button>
+    </div>
+
+    <div class="todo-container" *ngIf="todaysTasks.length > 0">
+      <div
+        class="todo-item"
+        *ngFor="let todo of todaysTasks"
+        [ngClass]="{ completed: completedTodayTaskIds.has(todo.id) }"
+      >
+        <mat-checkbox
+          [checked]="completedTodayTaskIds.has(todo.id)"
+          (change)="completeTask(todo.id, $event)"
+        >
+        </mat-checkbox>
+
+        <div class="task-text">
+          <div class="title">{{ todo.title }}</div>
+          <div class="description">{{ todo.description }}</div>
+          <div class="task-meta">
+            Created {{ todo.createdAt | date: "MMM d, y • h:mm a" }}
+          </div>
+        </div>
+
+        <button mat-icon-button color="warn" (click)="deleteTodo(todo.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="empty" *ngIf="todaysTasks.length === 0">
+      No tasks scheduled for today
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">
+      <mat-icon>schedule</mat-icon>
+      Other Tasks ({{ otherTasks.length }})
+    </h2>
+
+    <div class="todo-container">
+      <div
+        class="todo-item"
+        *ngFor="let todo of otherTasks"
+        [ngClass]="{ completed: completedTodayTaskIds.has(todo.id) }"
+      >
+        <mat-checkbox
+          [checked]="completedTodayTaskIds.has(todo.id)"
+          (change)="completeTask(todo.id, $event)"
+        >
+        </mat-checkbox>
+
+        <div class="task-text">
+          <div class="title">{{ todo.title }}</div>
+          <div class="description">{{ todo.description }}</div>
+          <div class="task-meta">
+            Created {{ todo.createdAt | date: "MMM d, y • h:mm a" }}
+          </div>
+        </div>
+
+        <button mat-icon-button color="warn" (click)="deleteTodo(todo.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
